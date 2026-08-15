@@ -1,7 +1,15 @@
-﻿namespace G_NET_67_OOP4
+﻿using MovieTicketSystem;
+
+namespace G_NET_67_OOP4
 {
     internal class Program
     {
+
+         
+        public static void ProcessTicket(Ticket t)
+        {
+            t.PrintTicket();
+        }
         static void Main(string[] args)
         {
             #region Q1
@@ -57,6 +65,42 @@
                new (Method Hiding): Used in a child class to hide an inherited base method without overriding it dynamically (breaks polymorphism dynamic dispatch)
              
              */
+            #endregion
+
+            #region PROJECT
+            // a. Create a Cinema and open it
+            Cinema cinema = new Cinema("Galaxy Cinema");
+            cinema.OpenCinema();
+
+            // Testing SetPrice Overloading
+            Console.WriteLine("\n========== SetPrice Test ==========");
+            StandardTicket testTicket = new StandardTicket("Test Movie", 100m, "A-1");
+
+            testTicket.SetPrice(150m);
+            Console.WriteLine($"Setting price directly: {testTicket.Price}");
+
+            testTicket.SetPrice(100m, 1.5m);
+            Console.WriteLine($"Setting price with multiplier: 100 x 1.5 = {testTicket.Price}");
+
+            // b. Create one of each ticket type
+            StandardTicket t1 = new StandardTicket("Inception", 150m, "A-5");
+            VIPTicket t2 = new VIPTicket("Avengers", 200m, true);
+            IMAXTicket t3 = new IMAXTicket("Dune", 180m, false);
+
+            // d. Add all tickets to Cinema
+            cinema.AddTicket(t1);
+            cinema.AddTicket(t2);
+            cinema.AddTicket(t3);
+
+            // Call PrintAllTickets()
+            cinema.PrintAllTickets();
+
+            // e. Call ProcessTicket() with one ticket
+            Console.WriteLine("\n========== Process Single Ticket ==========");
+            ProcessTicket(t2);
+
+            // f. Close Cinema
+            cinema.CloseCinema();
             #endregion
         }
     }
