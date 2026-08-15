@@ -45,6 +45,19 @@
             Requires virtual  keywords in the base class and override in the child class
              */
             #endregion
+            #region Q3
+            /*
+             
+             virtual: Applied to a base class method to allow derived classes to override its implementation
+
+             override: Applied to a child class method to replace/redefine the implementation provided by the base class
+
+               abstract: Applied in abstract base classes to declare a method without a body, forcing derived classes to implement it
+ 
+               new (Method Hiding): Used in a child class to hide an inherited base method without overriding it dynamically (breaks polymorphism dynamic dispatch)
+             
+             */
+            #endregion
         }
     }
 }
