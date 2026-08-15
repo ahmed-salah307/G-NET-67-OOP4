@@ -22,6 +22,29 @@
              
              */
             #endregion
+            #region Q2
+            /*
+             
+             Method Overloading:
+
+            Same method name, but different parameter list (number, types, or order) within the same class (or inherited scope)
+
+            Represents Compile-time Polymorphism
+
+           Return type can be different, but parameters must differ
+
+
+
+
+          Method Overriding:
+
+            Redefining a base class method in a child class with the exact same signature (same name, same parameters, and same return type)
+
+            Runtime Polymorphism
+
+            Requires virtual  keywords in the base class and override in the child class
+             */
+            #endregion
         }
     }
 }
